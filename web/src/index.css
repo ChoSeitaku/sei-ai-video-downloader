@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    background: #FBF8F3;
+    color: #1A1A1A;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-image:
+      radial-gradient(800px 400px at 80% -10%, rgba(255,107,53,0.10), transparent 70%),
+      radial-gradient(600px 300px at -10% 30%, rgba(244,162,97,0.10), transparent 70%);
+  }
+  ::selection { background: #FF6B35; color: #FBF8F3; }
+  .font-display { font-optical-sizing: auto; font-variation-settings: 'opsz' 144, 'SOFT' 50; }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-medium transition-all duration-200 rounded-full whitespace-nowrap;
+  }
+  .btn-primary {
+    @apply btn bg-flame-500 text-cream-50 hover:bg-flame-600 active:translate-y-px shadow-lift;
+  }
+  .btn-ghost {
+    @apply btn bg-transparent text-ink-900 hover:bg-cream-200/60 border border-ink-900/10;
+  }
+  .chip {
+    @apply inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm border border-ink-900/10 bg-cream-50;
+  }
+  .card {
+    @apply bg-cream-50 border border-ink-900/10 rounded-3xl shadow-soft;
+  }
+  .grain::before {
+    content: '';
+    position: absolute; inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml;utf8,<svg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.1, 0 0 0 0 0.1, 0 0 0 0 0.1, 0 0 0 0.4 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
+    opacity: 0.04;
+    mix-blend-mode: multiply;
+  }
+}

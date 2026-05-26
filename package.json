@@ -1,0 +1,19 @@
+{
+  "name": "getvid",
+  "version": "0.1.0",
+  "private": true,
+  "description": "GetVid - the friendly video downloader for the entire web",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c yellow,cyan \"npm:dev -w server\" \"npm:dev -w web\"",
+    "build": "npm run build -w web",
+    "start": "npm run start -w server",
+    "gen-license": "node --env-file=.env server/scripts/gen-license.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  }
+}
